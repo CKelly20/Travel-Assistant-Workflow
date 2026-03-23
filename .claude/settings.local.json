@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd:*)",
+      "Bash(source venv/Scripts/activate)",
+      "Bash(pip show:*)",
+      "Bash(python -c \"import agent_framework; print\\(agent_framework.__file__\\)\")",
+      "Bash(ls -la \"/c/Users/Conor/Documents/College/Year 3/SWENG/travel-assistant-demo/\"*.py)",
+      "Bash(venv/Scripts/python -c \"from agent_framework import AgentRunUpdateEvent, ExecutorInvokedEvent, ExecutorCompletedEvent, HandoffSentEvent; print\\(''OK''\\)\")",
+      "Bash(venv/Scripts/python -c \"import agent_framework; print\\([x for x in dir\\(agent_framework\\) if not x.startswith\\(''_''\\)]\\)\")",
+      "Bash(venv/Scripts/python -c \"from agent_framework import WorkflowEvent, WorkflowEventType; print\\([x for x in dir\\(WorkflowEventType\\)]\\)\")",
+      "Bash(venv/Scripts/python -c \"import inspect; from agent_framework import WorkflowEvent; print\\(inspect.getsource\\(WorkflowEvent\\)\\)\")",
+      "Bash(venv/Scripts/python -c \"import inspect; from agent_framework import WorkflowEvent, WorkflowEventType; print\\([e for e in WorkflowEventType]\\)\")",
+      "Bash(venv/Scripts/python -c \":*)",
+      "Bash(venv/Scripts/python -c \"from agent_framework import WorkflowBuilder; import inspect; print\\(inspect.getsource\\(WorkflowBuilder\\)\\)\")",
+      "Bash(venv/Scripts/python -c \"from agent_framework import ChatAgent; print\\(''ok''\\)\")",
+      "Bash(venv/Scripts/python demo.py)",
+      "Bash(xargs grep:*)"
+    ]
+  }
+}

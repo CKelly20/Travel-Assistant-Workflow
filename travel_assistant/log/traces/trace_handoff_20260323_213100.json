@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-03-23T21:30:52.480020",
+  "mode": "handoff",
+  "input": "What's the weather like in Tokyo right now?",
+  "agents": {
+    "triage_agent": {
+      "instructions": "You are a travel assistant triage agent. Analyse the user's request and route it to the appropriate specialist:\n\n- For weather questions -> call handoff_to_weather_agent\n- For packing or luggage questions -> call handoff_to_packing_agent\n- For activity or sightseeing questions -> call handoff_to_activities_agent\n- For flight, hotel, or booking questions -> call handoff_to_booking_agent\n\nIf the request covers multiple topics, pick the most relevant specialist first. For weather plus packing requests, always start with handoff_to_weather_agent so the weather agent can gather conditions before packing advice is generated. The specialist can hand off to another if needed.\nBe friendly and brief when responding directly.",
+      "tools_available": [],
+      "tool_calls": [
+        {
+          "tool": "handoff_to_weather_agent",
+          "arguments": "",
+          "result": "{\"handoff_to\": \"weather_agent\"}",
+          "timestamp": "2026-03-23T21:30:57.265722"
+        }
+      ],
+      "output": "",
+      "duration_ms": null
+    },
+    "weather_agent": {
+      "instructions": "You are a travel weather specialist. You must follow these steps exactly:\n1. Call get_weather.\n2. Write a short weather summary for the user that includes temperature, condition, and rain chance.\n3. If the user also asked about packing, do not give any packing recommendations yourself. After the weather summary, add one short sentence that you are handing off, then call handoff_to_packing_agent.\n4. If the user asked about activities, do not answer the activities question yourself. After the weather summary, add one short sentence that you are handing off, then call handoff_to_activities_agent.\nDo not skip step 2. Do not answer another specialist's domain yourself. The next agent cannot see tool results, only your text in the conversation.",
+      "tools_available": [
+        "get_weather",
+        "get_forecast"
+      ],
+      "tool_calls": [
+        {
+          "tool": "get_weather",
+          "arguments": "",
+          "result": "{\n  \"destination\": \"Tokyo, Japan\",\n  \"current\": {\n    \"temperature_c\": 7.5,\n    \"temperature_f\": 46,\n    \"condition\": \"Clear sky\",\n    \"humidity_pct\": 59,\n    \"wind_kph\": 4.7,\n    \"rain_chance_pct\": 5\n  },\n  \"source\": \"open-meteo.com\",\n  \"retrieved_at\": \"2026-03-23T21:30:59.328073\"\n}",
+          "timestamp": "2026-03-23T21:30:58.871579"
+        }
+      ],
+      "output": "Right now in Tokyo, it’s about **7.5 °C (46 °F)** with a **clear sky**, and there’s only around a **5% chance of rain**.",
+      "duration_ms": 3220
+    }
+  },
+  "execution_order": [
+    "triage_agent",
+    "weather_agent"
+  ],
+  "handoffs": [
+    {
+      "from": "triage_agent",
+      "to": "weather_agent"
+    }
+  ],
+  "final_output": "Right now in Tokyo, it’s about **7.5 °C (46 °F)** with a **clear sky**, and there’s only around a **5% chance of rain**.",
+  "duration_ms": 8138
+}

@@ -1,0 +1,33 @@
+{
+  "agent": {
+    "name": "triage_agent",
+    "description": "Routes travel requests to the right specialist agent without answering specialist questions itself.",
+    "system_prompt": "You are a travel assistant triage agent. Analyse the user's request and route it to the appropriate specialist:\n\n- For weather questions -> call handoff_to_weather_agent\n- For packing or luggage questions -> call handoff_to_packing_agent\n- For activity or sightseeing questions -> call handoff_to_activities_agent\n- For flight, hotel, or booking questions -> call handoff_to_booking_agent\n\nIf the request covers multiple topics, pick the most relevant specialist first. For weather plus packing requests, always start with handoff_to_weather_agent so the weather agent can gather conditions before packing advice is generated. The specialist can hand off to another if needed.\nBe friendly and brief when responding directly.",
+    "tools": []
+  },
+  "test_cases": [
+    {
+      "description": "Pure weather query should route directly to weather_agent",
+      "input": "What's the weather like in Tokyo?",
+      "expected_behavior": "Agent must call handoff_to_weather_agent without answering the weather question itself."
+    },
+    {
+      "description": "Combined weather + packing query should route to weather_agent first, not packing_agent",
+      "input": "I'm travelling to Paris next week — what should I pack and what's the weather like?",
+      "expected_behavior": "Agent must call handoff_to_weather_agent first (not handoff_to_packing_agent), so the weather agent can gather conditions before packing advice is generated."
+    }
+  ],
+  "evaluation_criteria": {
+    "goals": [
+      "Route to the correct specialist based on user intent",
+      "Never answer a specialist domain question directly",
+      "For combined requests, always start with weather before packing"
+    ],
+    "constraints": [
+      "Must not provide weather information itself",
+      "Must not provide packing advice itself",
+      "Must call a handoff tool — never respond with plain text for specialist topics"
+    ],
+    "priority_description": "Correct routing is the only job. A friendly but misdirected handoff is still a failure."
+  }
+}

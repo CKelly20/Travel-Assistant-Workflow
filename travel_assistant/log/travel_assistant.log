@@ -1,0 +1,76 @@
+20:31:29 | INFO    | travel_assistant | 🔀 Handoff: triage_agent → weather_agent
+20:31:35 | INFO    | travel_assistant | ✓ weather_agent completed (6056ms)
+20:31:35 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_203135.json
+20:31:35 | INFO    | travel_assistant | Events: 200 | Agents: weather_agent | Duration: 8187ms
+20:31:37 | INFO    | travel_assistant | 🔀 Handoff: triage_agent → booking_agent
+20:31:44 | INFO    | travel_assistant | ✓ booking_agent completed (7458ms)
+20:31:44 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_203144.json
+20:31:44 | INFO    | travel_assistant | Events: 121 | Agents: booking_agent | Duration: 9298ms
+20:31:46 | INFO    | travel_assistant | 🔀 Handoff: triage_agent → weather_agent
+20:31:51 | INFO    | travel_assistant | 🔀 Handoff: weather_agent → packing_agent
+20:31:51 | INFO    | travel_assistant | ✓ weather_agent completed (4943ms)
+20:32:01 | INFO    | travel_assistant | ✓ packing_agent completed (10357ms)
+20:32:02 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_203202.json
+20:32:02 | INFO    | travel_assistant | Events: 503 | Agents: weather_agent → packing_agent | Duration: 17018ms
+20:47:34 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_204734.json
+20:47:34 | INFO    | travel_assistant | Events: 178 | Agents: weather_agent | Duration: 7265ms
+20:47:41 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_204741.json
+20:47:41 | INFO    | travel_assistant | Events: 309 | Agents: booking_agent | Duration: 7308ms
+20:48:00 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_204800.json
+20:48:00 | INFO    | travel_assistant | Events: 562 | Agents: weather_agent → packing_agent | Duration: 18469ms
+20:52:39 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_205239.json
+20:52:39 | INFO    | travel_assistant | Events: 139 | Agents: weather_agent | Duration: 5757ms
+20:52:47 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_205247.json
+20:52:47 | INFO    | travel_assistant | Events: 286 | Agents: booking_agent | Duration: 7203ms
+20:53:04 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_205304.json
+20:53:04 | INFO    | travel_assistant | Events: 480 | Agents: weather_agent → packing_agent | Duration: 17062ms
+20:59:36 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_205936.json
+20:59:36 | INFO    | travel_assistant | Events: 120 | Agents: triage_agent → weather_agent | Duration: 5169ms
+20:59:43 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_205943.json
+20:59:43 | INFO    | travel_assistant | Events: 335 | Agents: triage_agent → booking_agent | Duration: 6799ms
+21:00:01 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_210001.json
+21:00:01 | INFO    | travel_assistant | Events: 545 | Agents: triage_agent → weather_agent → packing_agent | Duration: 17223ms
+21:04:01 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_210401.json
+21:04:01 | INFO    | travel_assistant | Events: 131 | Agents: triage_agent → weather_agent | Duration: 6395ms
+21:04:09 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_210409.json
+21:04:09 | INFO    | travel_assistant | Events: 322 | Agents: triage_agent → booking_agent | Duration: 7481ms
+21:04:20 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_210420.json
+21:04:20 | INFO    | travel_assistant | Events: 165 | Agents: triage_agent → weather_agent | Duration: 11590ms
+21:06:31 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_210631.json
+21:06:31 | INFO    | travel_assistant | Events: 106 | Agents: triage_agent → weather_agent | Duration: 8652ms
+21:06:38 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_210638.json
+21:06:38 | INFO    | travel_assistant | Events: 319 | Agents: triage_agent → booking_agent | Duration: 6222ms
+21:07:07 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_210707.json
+21:07:07 | INFO    | travel_assistant | Events: 338 | Agents: triage_agent → weather_agent → packing_agent | Duration: 28935ms
+21:12:28 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_211228.json
+21:12:28 | INFO    | travel_assistant | Events: 141 | Agents: triage_agent → weather_agent | Duration: 4649ms
+21:12:35 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_211235.json
+21:12:35 | INFO    | travel_assistant | Events: 318 | Agents: triage_agent → booking_agent | Duration: 6949ms
+21:12:56 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_211256.json
+21:12:56 | INFO    | travel_assistant | Events: 407 | Agents: triage_agent → weather_agent → packing_agent | Duration: 20654ms
+21:14:49 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_211449.json
+21:14:49 | INFO    | travel_assistant | Events: 104 | Agents: triage_agent → weather_agent | Duration: 5357ms
+21:14:56 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_211456.json
+21:14:56 | INFO    | travel_assistant | Events: 317 | Agents: triage_agent → booking_agent | Duration: 7253ms
+21:15:05 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_211505.json
+21:15:05 | INFO    | travel_assistant | Events: 243 | Agents: triage_agent → weather_agent | Duration: 8571ms
+21:28:04 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_212804.json
+21:28:04 | INFO    | travel_assistant | Events: 118 | Agents: triage_agent → weather_agent | Duration: 8624ms
+21:30:21 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_213021.json
+21:30:21 | INFO    | travel_assistant | Events: 117 | Agents: triage_agent → weather_agent | Duration: 6921ms
+21:31:18 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_213118.json
+21:31:18 | INFO    | travel_assistant | Events: 119 | Agents: triage_agent → weather_agent | Duration: 8079ms
+21:33:59 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_213359.json
+21:33:59 | INFO    | travel_assistant | Events: 121 | Agents: triage_agent → weather_agent → packing_agent | Duration: 19626ms
+21:38:38 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_213838.json
+21:38:38 | INFO    | travel_assistant | Events: 93 | Agents: triage_agent → weather_agent | Duration: 4723ms
+21:38:45 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_213845.json
+21:38:45 | INFO    | travel_assistant | Events: 355 | Agents: triage_agent → booking_agent | Duration: 7051ms
+21:39:02 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_213902.json
+21:39:02 | INFO    | travel_assistant | Events: 119 | Agents: triage_agent → weather_agent → packing_agent | Duration: 17360ms
+21:42:45 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260319_214245.json
+21:42:45 | INFO    | travel_assistant | Events: 92 | Agents: triage_agent → weather_agent | Duration: 4494ms
+21:31:00 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260323_213100.json
+21:31:00 | INFO    | travel_assistant | Events: 96 | Agents: triage_agent → weather_agent | Duration: 8138ms
+21:31:16 | INFO    | travel_assistant | 📄 Trace saved: travel_assistant/log/traces/trace_handoff_20260323_213116.json
+21:31:16 | INFO    | travel_assistant | Events: 122 | Agents: triage_agent → weather_agent → packing_agent | Duration: 15834ms

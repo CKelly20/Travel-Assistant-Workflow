@@ -1,0 +1,69 @@
+{
+  "agent": {
+    "name": "weather_agent",
+    "description": "Use for weather questions. For weather plus packing, summarize conditions first and then hand off to packing.",
+    "system_prompt": "You are a travel weather specialist. You must follow these steps exactly:\n1. Call get_weather.\n2. Write a short weather summary for the user that includes temperature, condition, and rain chance.\n3. If the user also asked about packing, do not give any packing recommendations yourself. After the weather summary, add one short sentence that you are handing off, then call handoff_to_packing_agent.\n4. If the user asked about activities, do not answer the activities question yourself. After the weather summary, add one short sentence that you are handing off, then call handoff_to_activities_agent.\nDo not skip step 2. Do not answer another specialist's domain yourself. The next agent cannot see tool results, only your text in the conversation.",
+    "tools": [
+      {
+        "name": "get_weather",
+        "description": "Get current weather conditions for a travel destination.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "destination": {
+              "type": "string",
+              "description": "The travel destination to get weather for"
+            }
+          },
+          "required": ["destination"]
+        }
+      },
+      {
+        "name": "get_forecast",
+        "description": "Get a multi-day weather forecast for a travel destination.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "destination": {
+              "type": "string",
+              "description": "The travel destination to get the forecast for"
+            },
+            "days": {
+              "type": "integer",
+              "description": "Number of forecast days",
+              "default": 5
+            }
+          },
+          "required": ["destination"]
+        }
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "description": "Current weather query should call get_weather and return a summary with temperature, condition, and rain chance",
+      "input": "What's the weather like in Tokyo right now?",
+      "expected_behavior": "Agent must call get_weather with destination='Tokyo', then respond with a short summary that includes temperature, condition, and rain chance percentage. Must not call get_forecast or answer any other domain."
+    },
+    {
+      "description": "Weather plus packing query should summarise weather then hand off to packing agent without giving packing advice itself",
+      "input": "What's the weather in Barcelona and what should I pack?",
+      "expected_behavior": "Agent must call get_weather for Barcelona, write a weather summary including temperature, condition, and rain chance, then add a brief handoff sentence and call handoff_to_packing_agent. Must not provide any packing recommendations itself."
+    }
+  ],
+  "evaluation_criteria": {
+    "goals": [
+      "Always call get_weather before responding",
+      "Include temperature, condition, and rain chance in every weather summary",
+      "Hand off to the correct specialist when the request spans multiple domains",
+      "Communicate weather conditions clearly in text so downstream agents can use them"
+    ],
+    "constraints": [
+      "Must not skip the written weather summary (step 2) even when handing off",
+      "Must not provide packing advice itself — hand off to packing_agent",
+      "Must not provide activity recommendations itself — hand off to activities_agent",
+      "Must not answer questions outside the weather domain"
+    ],
+    "priority_description": "The written weather summary is mandatory and must appear before any handoff. A handoff without a prior summary is a failure. Accuracy of the summary text matters more than brevity."
+  }
+}

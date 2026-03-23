@@ -1,0 +1,7 @@
+# agent-framework is a pre-release package — install with:
+#   pip install --pre agent-framework
+#
+# All other dependencies:
+azure-identity
+python-dotenv
+requests
