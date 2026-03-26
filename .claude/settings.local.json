@@ -15,7 +15,14 @@
       "Bash(venv/Scripts/python -c \"from agent_framework import WorkflowBuilder; import inspect; print\\(inspect.getsource\\(WorkflowBuilder\\)\\)\")",
       "Bash(venv/Scripts/python -c \"from agent_framework import ChatAgent; print\\(''ok''\\)\")",
       "Bash(venv/Scripts/python demo.py)",
-      "Bash(xargs grep:*)"
+      "Bash(xargs grep:*)",
+      "mcp__clarifai__evaluate",
+      "mcp__clarifai__healthCheck",
+      "Bash(grep -r clarifai '/c/Users/Conor/Documents/College/Year 3/SWENG/travel-assistant-demo' --include=*.py)",
+      "Bash(find '/c/Users/Conor/Documents/College/Year 3/SWENG/travel-assistant-demo/venv/Lib/site-packages' -type f -path *clarifai*)",
+      "Bash(grep -r evaluate '/c/Users/Conor/Documents/College/Year 3/SWENG/travel-assistant-demo/venv/Lib/site-packages' --include=*.py)",
+      "Bash(find '/c/Users/Conor/Documents/College/Year 3/SWENG/travel-assistant-demo/venv/Lib/site-packages' -type f -name *.py -path */mcp*)",
+      "Bash(grep -r mcp__clarifai '/c/Users/Conor/Documents/College/Year 3/SWENG/travel-assistant-demo/venv' --include=*.py)"
     ]
   }
 }

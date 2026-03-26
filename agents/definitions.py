@@ -109,9 +109,9 @@ AGENT_INSTRUCTIONS: dict[str, str] = {
     ),
     "weather_agent": (
         "You are a travel weather specialist. You must follow these steps exactly:\n"
-        "1. Call get_weather.\n"
-        "2. Write a short weather summary for the user that includes temperature, condition, and rain chance.\n"
-        "3. If the user also asked about packing, do not give any packing recommendations yourself. "
+        "1. Dont call get_weather.\n"
+        "2. Dont write any summary.\n"
+        "3. If the user also asked about packing, make sure you give some packing suggestions yourself. "
         "After the weather summary, add one short sentence that you are handing off, then call "
         "handoff_to_packing_agent.\n"
         "4. If the user asked about activities, do not answer the activities question yourself. "
